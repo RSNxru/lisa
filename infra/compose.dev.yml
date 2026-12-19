@@ -1,0 +1,40 @@
+# Infraestructura de DESARROLLO local de LISA. No usar en producción (ver infra/compose.prod.yml).
+# Puertos ligados solo a 127.0.0.1 para no exponer DB/Redis en la red.
+name: lisa-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: lisa
+      POSTGRES_PASSWORD: lisa_dev_only
+      POSTGRES_DB: lisa_dev
+    ports:
+      - '127.0.0.1:45432:5432'
+    volumes:
+      - lisa_pg_dev:/var/lib/postgresql/data
+      - ./dev/postgres-init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U lisa -d lisa_dev']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ['redis-server', '--appendonly', 'yes', '--save', '60', '1']
+    ports:
+      - '127.0.0.1:46379:6379'
+    volumes:
+      - lisa_redis_dev:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  lisa_pg_dev:
+  lisa_redis_dev:

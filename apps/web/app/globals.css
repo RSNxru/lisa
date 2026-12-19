@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+/*
+ * LISA — tokens (docs/LISA_DESIGN.md). Contrastes medidos (WCAG 2.x):
+ *  ink/canvas 17.8 · ink-muted 9.1 · ink-subtle 6.0 · accent 7.7
+ *  ivory sobre brand 6.0 (botón primario) · line-input/well 3.4 (borde de campo ≥ 3:1)
+ *  action (#C54B75) como texto = 4.46 → NO se usa para texto; solo superficies/indicadores.
+ */
+@theme {
+  --color-canvas: #080609;
+  --color-surface: #100d12;
+  --color-raised: #19141b;
+  --color-well: #211820;
+  --color-line: #342a33;
+  --color-line-strong: #55414e;
+  --color-line-input: #7e6878;
+  --color-ink: #f5f0eb;
+  --color-ink-muted: #baaab4;
+  --color-ink-subtle: #9a8795;
+  --color-brand: #a52b56;
+  --color-brand-hover: #b23461;
+  --color-brand-press: #8e2449;
+  --color-action: #c54b75;
+  --color-accent: #e780a3;
+  --color-accent-soft: #321923;
+  --color-info: #8fb4e6;
+  --color-warning: #e7b977;
+  --color-danger: #f0808a;
+  --color-success: #82c9b5;
+  --color-void: #000000;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.1rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.75rem;
+  --text-title: 1.875rem;
+  --text-title--line-height: 2.25rem;
+
+  --ease-lisa: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* Controles rectangulares por norma (0px). */
+  button,
+  input,
+  textarea,
+  select {
+    border-radius: 0;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Respiración del emblema: solo en login/estados de ejecución reales. */
+@keyframes lisa-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+@keyframes lisa-filament {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50.01% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+.lisa-breathe {
+  animation: lisa-breathe 4.8s var(--ease-lisa) infinite;
+}
+.lisa-filament {
+  animation: lisa-filament 1.6s var(--ease-lisa) infinite;
+}

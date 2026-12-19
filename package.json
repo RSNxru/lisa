@@ -1,0 +1,41 @@
+{
+  "name": "lisa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LISA · Intelligence Systems — plataforma privada multiagente de NXRU",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:infra": "docker compose -f infra/compose.dev.yml up -d --wait",
+    "dev:infra:down": "docker compose -f infra/compose.dev.yml down",
+    "dev:setup": "node scripts/dev-setup.mjs",
+    "db:generate": "pnpm --filter @lisa/db generate",
+    "db:migrate": "pnpm --filter @lisa/db migrate",
+    "dev:api": "pnpm --filter @lisa/api dev",
+    "dev:worker": "pnpm --filter @lisa/worker dev",
+    "dev:web": "pnpm --filter @lisa/web dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "pnpm --filter @lisa/web test:e2e",
+    "build": "pnpm -r build",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

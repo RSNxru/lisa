@@ -1,0 +1,15 @@
+pnpm-lock.yaml
+node_modules
+dist
+.next
+packages/db/migrations
+LISA_Prompt_Maestro_Claude.md
+docs/STYLE_REFERENCE_ORIGINAL.md
+apps/web/next-env.d.ts
+*.png
+# originales del starter kit: no reformatear
+CLAUDE.md
+docs/LISA_DESIGN.md
+.claude/skills
+docs/api/openapi.json
+apps/web/AGENTS.md

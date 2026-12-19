@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lisa-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@lisa/web", "dev"],
+      "port": 4300
+    }
+  ]
+}

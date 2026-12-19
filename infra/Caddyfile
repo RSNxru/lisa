@@ -1,0 +1,29 @@
+# LISA · proxy público (TLS automático de Caddy con el dominio de LISA_DOMAIN).
+# /api/* va directo a la API (SSE sin buffer); el resto, al panel web.
+{$LISA_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	# `route` conserva el orden escrito. Sin él, Caddy evalúa handle_path antes que
+	# respond y el bloqueo de endpoints internos no se aplicaría (verificado).
+	route {
+		# Endpoints internos: no se exponen públicamente.
+		@internal path /api/v1/ready /api/v1/openapi.json /api/docs*
+		respond @internal 404
+
+		handle_path /api/* {
+			reverse_proxy api:4310 {
+				# SSE: entregar cada evento sin esperar a llenar el buffer.
+				flush_interval -1
+			}
+		}
+
+		handle {
+			reverse_proxy web:4300
+		}
+	}
+}

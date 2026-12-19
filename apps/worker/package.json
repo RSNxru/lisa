@@ -1,0 +1,28 @@
+{
+  "name": "@lisa/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "tsup",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lisa/config": "workspace:*",
+    "@lisa/db": "workspace:*",
+    "@lisa/domain": "workspace:*",
+    "@lisa/providers": "workspace:*",
+    "@lisa/runtime": "workspace:*",
+    "@lisa/security": "workspace:*",
+    "bullmq": "6.9.0",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "5.11.1",
+    "pino": "10.4.0"
+  },
+  "devDependencies": {
+    "tsup": "8.5.1",
+    "tsx": "4.23.16"
+  }
+}

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.turbo/
+# entornos y secretos (nunca commitear)
+.env
+.env.*
+!.env.example
+infra/dev/*.local
+*.pem
+*.key
+# test artifacts
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+.playwright/
+# storage local
+var/
+
+# despliegue: variables reales del VPS (nunca commitear)
+infra/production.env

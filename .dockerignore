@@ -1,0 +1,20 @@
+# Nunca enviar secretos ni artefactos locales al contexto de build
+.git
+**/node_modules
+**/dist
+**/.next
+**/coverage
+**/*.tsbuildinfo
+.env
+.env.*
+!.env.example
+infra/dev/*.local
+infra/*.env
+**/*.pem
+**/*.key
+apps/web/test-results
+apps/web/playwright-report
+apps/web/blob-report
+.playwright
+.claude
+var
