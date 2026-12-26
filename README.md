@@ -4,6 +4,18 @@ Infraestructura privada de agentes de IA de NXRU, autoalojada. ABI, LIA, ISA, SO
 
 Estado: Fases 0 y 1 (vertical slice real). Detalle verificado en [docs/STATUS.md](docs/STATUS.md); límites en [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
+<p align="center"><img src="docs/screenshots/recorrido.gif" alt="Recorrido por el panel de LISA con datos de demostración" width="900"></p>
+
+## Capturas
+
+> Capturas tomadas en un workspace de demostración con el proveedor simulado (`[MOCK]`): no hay datos ni modelos reales.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screenshots/control-center.jpg" alt="Control Center: ejecuciones, tokens, latencia y límites del día" width="420"><br><sub>Control Center: ejecuciones, tokens, latencia y límites del día</sub></td><td width="50%" valign="top"><img src="docs/screenshots/agent-studio.jpg" alt="Agent Studio: agentes ABI, LIA, ISA y SOI con versiones publicadas" width="420"><br><sub>Agent Studio: agentes ABI, LIA, ISA y SOI con versiones publicadas</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screenshots/agente.jpg" alt="Editor de agente: perfil, personalidad, modelo y publicación versionada" width="420"><br><sub>Editor de agente: perfil, personalidad, modelo y publicación versionada</sub></td><td width="50%" valign="top"><img src="docs/screenshots/conversacion.jpg" alt="Conversación con streaming y etiqueta «Simulado»" width="420"><br><sub>Conversación con streaming y etiqueta «Simulado»</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screenshots/model-hub.jpg" alt="Model Hub: proveedores, catálogo y tarifas" width="420"><br><sub>Model Hub: proveedores, catálogo y tarifas</sub></td><td width="50%" valign="top"><img src="docs/screenshots/auditoria.jpg" alt="Auditoría inmutable, sin secretos ni contenido de mensajes" width="420"><br><sub>Auditoría inmutable, sin secretos ni contenido de mensajes</sub></td></tr>
+</table>
+
 ## Stack
 
 TypeScript strict, pnpm workspaces · API Fastify 5 + Zod (OpenAPI en `docs/api/openapi.json`) · Worker BullMQ · PostgreSQL 17 (pgvector) + Drizzle · Redis 7 · Panel Next.js 16 + Tailwind 4 · Docker Compose + Caddy.
